@@ -37,38 +37,36 @@ html, body {
 }
 
 .app-stage {
-  min-height: 100%;
+  min-height: 100vh;
+  width: 100%;
   display: flex;
   justify-content: center;
   align-items: stretch;
-  gap: 28px;
-  padding: 0;
+  background: var(--bg-page);
 }
 
-@media (min-width: 720px) {
-  .app-stage {
-    padding: 20px 16px;
-    align-items: center;
-  }
+.desktop-sidebar {
+  display: none;
+}
+
+.nearby-map-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.nearby-map-head h4 {
+  margin-bottom: 0;
 }
 
 .phone-frame {
   position: relative;
   width: 100%;
-  max-width: 420px;
   height: 100vh;
   background: var(--bg-page);
   display: flex;
   flex-direction: column;
   overflow: hidden;
-}
-
-@media (min-width: 720px) {
-  .phone-frame {
-    height: min(860px, calc(100vh - 40px));
-    border-radius: 30px;
-    box-shadow: 0 22px 60px rgba(15, 23, 42, 0.18), 0 0 0 8px #1f2937;
-  }
 }
 
 /* Top teal status bar echoing screenshot aesthetic */
@@ -1171,4 +1169,259 @@ html, body {
   z-index: 60;
   box-shadow: var(--shadow-float);
   white-space: nowrap;
+}
+
+/* =========================================================
+   Responsive Full-Screen Laptop / Desktop Layout (>= 900px)
+   ========================================================= */
+@media (min-width: 900px) {
+  .app-stage {
+    justify-content: flex-start;
+    background: var(--bg-page);
+  }
+
+  .status-bar,
+  .bottom-nav,
+  .fab-ai {
+    display: none;
+  }
+
+  .desktop-sidebar {
+    display: flex;
+    flex-direction: column;
+    width: 248px;
+    min-width: 248px;
+    height: 100vh;
+    background: #ffffff;
+    border-right: 1px solid #e7e6e0;
+    padding: 18px 14px;
+    gap: 14px;
+    flex-shrink: 0;
+  }
+
+  .sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 4px 6px 12px;
+    border-bottom: 1px solid #f0efe9;
+    cursor: pointer;
+  }
+  .sidebar-brand-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #111827;
+  }
+  .sidebar-brand-sub {
+    font-size: 11.5px;
+    color: #6b7280;
+  }
+
+  .sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    flex: 1;
+    overflow-y: auto;
+  }
+  .sidebar-group-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #8a929e;
+    padding: 12px 10px 4px;
+  }
+  .sidebar-link {
+    border: none;
+    background: transparent;
+    color: #374151;
+    font-size: 14px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    text-align: left;
+    transition: background 0.14s ease, color 0.14s ease;
+  }
+  .sidebar-link:hover {
+    background: #f3f4f6;
+    color: #111827;
+  }
+  .sidebar-link.active {
+    background: #e8f8ed;
+    color: #157231;
+    font-weight: 700;
+  }
+
+  .sidebar-footer {
+    border-top: 1px solid #f0efe9;
+    padding: 12px 8px 2px;
+  }
+  .sidebar-status {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #065f46;
+  }
+  .status-dot-green {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #10b981;
+  }
+
+  .phone-frame {
+    flex: 1;
+    min-width: 0;
+    height: 100vh;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .screen-body {
+    padding-bottom: 32px;
+  }
+
+  .home-header {
+    padding: 14px 28px;
+  }
+  .home-header .brand-badge {
+    visibility: hidden;
+  }
+
+  .home-layout {
+    display: grid;
+    grid-template-columns: minmax(380px, 500px) 1fr;
+    gap: 24px;
+    padding: 20px 28px 28px;
+    max-width: 1400px;
+    width: 100%;
+    align-items: start;
+  }
+
+  .search-card {
+    margin: 0 0 16px;
+  }
+  .primary-tiles {
+    padding: 4px 0 10px;
+  }
+  .quick-tiles {
+    padding: 10px 0 10px;
+  }
+  .ai-banner {
+    margin: 10px 0 14px;
+  }
+  .section-head {
+    padding: 10px 0 10px;
+  }
+  .near-card {
+    margin: 0;
+  }
+
+  .home-map-col .nearby-map-card {
+    margin: 0;
+    padding: 16px;
+    height: calc(100vh - 118px);
+    min-height: 460px;
+    display: flex;
+    flex-direction: column;
+  }
+  .home-map-col .map-preview-box {
+    flex: 1;
+    height: auto;
+  }
+
+  /* Subpages centered cleanly */
+  .sub-topbar {
+    padding: 0 28px;
+    height: 60px;
+  }
+  .ticket-card-wrap {
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 28px 24px 24px;
+  }
+  .sticky-pay-wrap {
+    display: flex;
+    justify-content: center;
+    padding: 14px 28px;
+  }
+  .sticky-pay-wrap .btn-pay {
+    max-width: 512px;
+  }
+
+  /* Multi-column grids for Timetable, Metro, Tickets & Passes */
+  .responsive-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 14px;
+    padding: 18px 28px 28px;
+    max-width: 1400px;
+  }
+  .responsive-grid .route-card,
+  .responsive-grid .qr-ticket-card {
+    margin: 0;
+  }
+  .screen-body > .search-card {
+    margin: 18px 28px 0;
+    max-width: 520px;
+  }
+
+  /* Full-screen Live Map */
+  .map-floating-search {
+    max-width: 460px;
+    left: 24px;
+  }
+  .recenter-btn {
+    bottom: 24px;
+    right: 24px;
+  }
+  .map-bus-sheet {
+    max-width: 420px;
+    left: 24px;
+    bottom: 24px;
+  }
+
+  /* Full-height AI Chat */
+  .chat-shell {
+    padding-bottom: 0;
+  }
+  .chat-topbar {
+    padding: 14px 28px;
+  }
+  .chat-messages {
+    padding: 20px 28px;
+    max-width: 960px;
+    width: 100%;
+    margin: 0 auto;
+  }
+  .chat-bubble {
+    max-width: 72%;
+  }
+  .chat-quick-bar {
+    padding: 8px 28px;
+    max-width: 960px;
+    width: 100%;
+    margin: 0 auto;
+  }
+  .chat-input-bar {
+    padding: 12px 28px 18px;
+    max-width: 960px;
+    width: 100%;
+    margin: 0 auto;
+    border-top: 1px solid #ecebe6;
+  }
+
+  .modal-box {
+    max-width: 420px;
+  }
+  .toast {
+    top: 18px;
+  }
 }

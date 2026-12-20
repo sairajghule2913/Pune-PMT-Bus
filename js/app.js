@@ -122,11 +122,19 @@ function fakeQrSvg(seedText) {
 
 function showToast(msg) {
   state.toast = msg;
+  document.querySelectorAll('#desktop-sidebar [data-nav]').forEach((el) => {
+    el.onclick = () => navigate(el.dataset.nav);
+  });
+
   render();
   setTimeout(() => {
     if (state.toast === msg) {
       state.toast = '';
-      render();
+      document.querySelectorAll('#desktop-sidebar [data-nav]').forEach((el) => {
+    el.onclick = () => navigate(el.dataset.nav);
+  });
+
+  render();
     }
   }, 2400);
 }
@@ -161,6 +169,10 @@ function navigate(screen, opts = {}) {
     state.mapFilter = opts.mapFilter;
     mapEngine.setFilter(opts.mapFilter);
   }
+  document.querySelectorAll('#desktop-sidebar [data-nav]').forEach((el) => {
+    el.onclick = () => navigate(el.dataset.nav);
+  });
+
   render();
 }
 
@@ -239,66 +251,75 @@ function renderHome() {
         </div>
       </header>
 
-      <div class="search-card">
-        <form class="pill-search" id="home-search-form">
-          ${iconSearch(20)}
-          <input id="home-search-input" type="text" placeholder="कुठे जायचे आहे?" />
-          <button type="submit" class="ai-mini-pill">✨ AI</button>
-        </form>
-      </div>
+      <div class="home-layout">
+        <div class="home-main-col">
+          <div class="search-card">
+            <form class="pill-search" id="home-search-form">
+              ${iconSearch(20)}
+              <input id="home-search-input" type="text" placeholder="कुठे जायचे आहे?" />
+              <button type="submit" class="ai-mini-pill">✨ AI</button>
+            </form>
+          </div>
 
-      <div class="primary-tiles">
-        <button class="primary-tile" data-action="nav" data-screen="ticket">
-          <div class="primary-tile-box">${iconTicketSolid(30)}</div>
-          <span>Bus Ticket</span>
-        </button>
-        <button class="primary-tile" data-action="nav" data-screen="pass">
-          <div class="primary-tile-box">${iconPassBadge(30)}</div>
-          <span>Daily Pass</span>
-        </button>
-      </div>
+          <div class="primary-tiles">
+            <button class="primary-tile" data-action="nav" data-screen="ticket">
+              <div class="primary-tile-box">${iconTicketSolid(30)}</div>
+              <span>Bus Ticket</span>
+            </button>
+            <button class="primary-tile" data-action="nav" data-screen="pass">
+              <div class="primary-tile-box">${iconPassBadge(30)}</div>
+              <span>Daily Pass</span>
+            </button>
+          </div>
 
-      <div class="quick-tiles">
-        <button class="quick-tile" data-action="nav" data-screen="view_ticket">
-          <div class="quick-tile-box">${iconYellowTicket(28)}</div>
-          <span>View<br/>Ticket</span>
-        </button>
-        <button class="quick-tile" data-action="nav" data-screen="view_pass">
-          <div class="quick-tile-box">${iconYellowTicket(28)}</div>
-          <span>View<br/>Pass</span>
-        </button>
-        <button class="quick-tile" data-action="nav" data-screen="timetable">
-          <div class="quick-tile-box">${iconSplitRoute(28)}</div>
-          <span>Route Ti<br/>metable</span>
-        </button>
-        <button class="quick-tile" data-action="nav" data-screen="metro">
-          <div class="quick-tile-box">${iconMetro(32)}</div>
-          <span>Metro<br/>Ticket</span>
-        </button>
-      </div>
+          <div class="quick-tiles">
+            <button class="quick-tile" data-action="nav" data-screen="view_ticket">
+              <div class="quick-tile-box">${iconYellowTicket(28)}</div>
+              <span>View<br/>Ticket</span>
+            </button>
+            <button class="quick-tile" data-action="nav" data-screen="view_pass">
+              <div class="quick-tile-box">${iconYellowTicket(28)}</div>
+              <span>View<br/>Pass</span>
+            </button>
+            <button class="quick-tile" data-action="nav" data-screen="timetable">
+              <div class="quick-tile-box">${iconSplitRoute(28)}</div>
+              <span>Route Ti<br/>metable</span>
+            </button>
+            <button class="quick-tile" data-action="nav" data-screen="metro">
+              <div class="quick-tile-box">${iconMetro(32)}</div>
+              <span>Metro<br/>Ticket</span>
+            </button>
+          </div>
 
-      <div class="ai-banner" data-action="nav" data-screen="help">
-        <div class="ai-banner-text">
-          <h4>✨ PuneBus AI Assistant</h4>
-          <p>Ask timings, ticket fares, E-Buses &amp; pass savings</p>
+          <div class="ai-banner" data-action="nav" data-screen="help">
+            <div class="ai-banner-text">
+              <h4>✨ PuneBus AI Assistant</h4>
+              <p>Ask timings, ticket fares, E-Buses &amp; pass savings</p>
+            </div>
+            <button class="ai-banner-btn" type="button">Ask AI</button>
+          </div>
+
+          <div class="section-head">
+            <h3>Near Me</h3>
+            <button class="section-link" data-action="nav" data-screen="timetable">Show all</button>
+          </div>
+
+          <div class="near-card">
+            ${nearCardContent}
+          </div>
         </div>
-        <button class="ai-banner-btn" type="button">Ask AI</button>
-      </div>
 
-      <div class="section-head">
-        <h3>Near Me</h3>
-        <button class="section-link" data-action="nav" data-screen="timetable">Show all</button>
-      </div>
-
-      <div class="near-card">
-        ${nearCardContent}
-      </div>
-
-      <div class="nearby-map-card">
-        <h4>Nearby</h4>
-        <div class="map-preview-box" data-action="nav" data-screen="buses">
-          ${mapEngine.renderSvg({ compact: true, idPrefix: 'home' })}
-          <div class="map-tap-badge">Tap for Live Map →</div>
+        <div class="home-map-col">
+          <div class="nearby-map-card">
+            <div class="nearby-map-head">
+              <h4>Nearby</h4>
+              <button class="section-link" data-action="nav" data-screen="buses">Full Map</button>
+            </div>
+            <div class="map-preview-box" data-action="nav" data-screen="buses">
+              ${mapEngine.renderSvg({ compact: true, idPrefix: 'home' })}
+              <div class="map-tap-badge">Tap for Live Map →</div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -527,7 +548,7 @@ function renderViewTicketScreen() {
         <span>View Ticket</span>
       </div>
     </div>
-    <div class="screen-body">${body}</div>
+    <div class="screen-body"><div class="responsive-grid">${body}</div></div>
     ${renderBottomNav('home')}
   `;
 }
@@ -563,7 +584,7 @@ function renderViewPassScreen() {
         <span>View Pass</span>
       </div>
     </div>
-    <div class="screen-body">${body}</div>
+    <div class="screen-body"><div class="responsive-grid">${body}</div></div>
     ${renderBottomNav('home')}
   `;
 }
@@ -593,7 +614,7 @@ function renderTimetableScreen() {
         </div>
       </div>
 
-      ${filtered
+      <div class="responsive-grid">${filtered
         .map(
           (r) => `
         <div class="route-card">
@@ -622,7 +643,7 @@ function renderTimetableScreen() {
         </div>
       `
         )
-        .join('')}
+        .join('')}</div>
     </div>
     ${renderBottomNav('home')}
   `;
@@ -637,7 +658,7 @@ function renderMetroScreen() {
       </div>
     </div>
     <div class="screen-body" style="padding-top:14px;">
-      ${METRO_LINES.map(
+      <div class="responsive-grid">${METRO_LINES.map(
         (m) => `
         <div class="route-card" style="border-left: 5px solid ${m.color};">
           <div class="route-card-top">
@@ -657,7 +678,7 @@ function renderMetroScreen() {
         <strong style="font-size:13.5px; color:#166534;">✨ Ask AI for a Bus + Metro Combo</strong>
         <p style="font-size:12.5px; color:#334155; margin:4px 0 8px;">Example: “How do I connect from Wagholi to Pune Metro?”</p>
         <button class="btn-solid" data-action="ask-shortcut" data-query="Metro feeder from Wagholi">Ask PuneBus AI</button>
-      </div>
+      </div></div>
     </div>
     ${renderBottomNav('home')}
   `;
@@ -775,6 +796,9 @@ function render() {
     default: html = renderHome();
   }
   root.innerHTML = html + renderApiModal() + (state.toast ? `<div class="toast">${escapeHtml(state.toast)}</div>` : '');
+  document.querySelectorAll('#desktop-sidebar .sidebar-link').forEach((btn) => {
+    btn.classList.toggle('active', btn.dataset.nav === state.screen);
+  });
   bindEvents();
   if (state.screen === 'help') {
     const msgs = document.getElementById('chat-messages');
@@ -789,10 +813,18 @@ async function sendChat(text) {
   state.chatMessages.push({ role: 'user', text: clean });
   state.chatBusy = true;
   if (state.screen !== 'help') state.screen = 'help';
+  document.querySelectorAll('#desktop-sidebar [data-nav]').forEach((el) => {
+    el.onclick = () => navigate(el.dataset.nav);
+  });
+
   render();
   const res = await askTransitAI(clean, state.lang, state.apiKey);
   state.chatBusy = false;
   state.chatMessages.push({ role: 'bot', text: res.text, actions: res.actions || [], source: res.source });
+  document.querySelectorAll('#desktop-sidebar [data-nav]').forEach((el) => {
+    el.onclick = () => navigate(el.dataset.nav);
+  });
+
   render();
 }
 
@@ -815,7 +847,11 @@ function bindEvents() {
         if (el.dataset.kind === 'full') state.ticketFull = Math.max(0, state.ticketFull + delta);
         else state.ticketHalf = Math.max(0, state.ticketHalf + delta);
         if (state.ticketFull + state.ticketHalf === 0) state.ticketFull = 1;
-        render();
+        document.querySelectorAll('#desktop-sidebar [data-nav]').forEach((el) => {
+    el.onclick = () => navigate(el.dataset.nav);
+  });
+
+  render();
       } else if (action === 'pay-ticket') {
         const { total } = getTicketPricing();
         const ticket = {
@@ -834,7 +870,11 @@ function bindEvents() {
         navigate('view_ticket');
       } else if (action === 'pick-pass') {
         state.passId = el.dataset.pass;
-        render();
+        document.querySelectorAll('#desktop-sidebar [data-nav]').forEach((el) => {
+    el.onclick = () => navigate(el.dataset.nav);
+  });
+
+  render();
       } else if (action === 'pay-pass') {
         if (!/^[A-Za-z0-9]{4}$/.test(state.passIdDigits.trim())) {
           showToast('Enter last 4 digits/chars of ID first');
@@ -855,14 +895,26 @@ function bindEvents() {
       } else if (action === 'clear-map-filter') {
         state.mapFilter = '';
         mapEngine.setFilter('');
-        render();
+        document.querySelectorAll('#desktop-sidebar [data-nav]').forEach((el) => {
+    el.onclick = () => navigate(el.dataset.nav);
+  });
+
+  render();
       } else if (action === 'recenter-map') {
         mapEngine.selectedBusId = null;
         showToast('Centered near Satav High School Stop');
-        render();
+        document.querySelectorAll('#desktop-sidebar [data-nav]').forEach((el) => {
+    el.onclick = () => navigate(el.dataset.nav);
+  });
+
+  render();
       } else if (action === 'lang') {
         state.lang = el.dataset.lang;
-        render();
+        document.querySelectorAll('#desktop-sidebar [data-nav]').forEach((el) => {
+    el.onclick = () => navigate(el.dataset.nav);
+  });
+
+  render();
       } else if (action === 'ask-shortcut') {
         sendChat(el.dataset.query);
       } else if (action === 'chat-act') {
@@ -878,17 +930,29 @@ function bindEvents() {
         else if (t === 'ask') sendChat(el.dataset.query);
       } else if (action === 'open-api-modal') {
         state.showApiModal = true;
-        render();
+        document.querySelectorAll('#desktop-sidebar [data-nav]').forEach((el) => {
+    el.onclick = () => navigate(el.dataset.nav);
+  });
+
+  render();
       } else if (action === 'close-modal') {
         state.showApiModal = false;
-        render();
+        document.querySelectorAll('#desktop-sidebar [data-nav]').forEach((el) => {
+    el.onclick = () => navigate(el.dataset.nav);
+  });
+
+  render();
       } else if (action === 'save-api-key') {
         const inp = document.getElementById('gemini-key-input');
         state.apiKey = (inp?.value || '').trim();
         localStorage.setItem(STORAGE_APIKEY, state.apiKey);
         state.showApiModal = false;
         showToast(state.apiKey ? 'Gemini key saved locally' : 'Using Smart Local AI');
-        render();
+        document.querySelectorAll('#desktop-sidebar [data-nav]').forEach((el) => {
+    el.onclick = () => navigate(el.dataset.nav);
+  });
+
+  render();
       }
     };
   });
@@ -910,7 +974,11 @@ function bindEvents() {
       state.ticketRoute = r.number;
       state.ticketStart = r.stops[0];
       state.ticketEnd = r.stops[r.stops.length - 1];
-      render();
+      document.querySelectorAll('#desktop-sidebar [data-nav]').forEach((el) => {
+    el.onclick = () => navigate(el.dataset.nav);
+  });
+
+  render();
     };
   }
   const startSel = document.getElementById('ticket-start-select');
@@ -930,7 +998,11 @@ function bindEvents() {
     ttInput.oninput = () => {
       state.timetableQuery = ttInput.value;
       const pos = ttInput.selectionStart;
-      render();
+      document.querySelectorAll('#desktop-sidebar [data-nav]').forEach((el) => {
+    el.onclick = () => navigate(el.dataset.nav);
+  });
+
+  render();
       const next = document.getElementById('timetable-search-input');
       if (next) { next.focus(); next.setSelectionRange(pos, pos); }
     };
@@ -1013,6 +1085,10 @@ function boot() {
         bindMapPins();
       }
     }
+  });
+
+  document.querySelectorAll('#desktop-sidebar [data-nav]').forEach((el) => {
+    el.onclick = () => navigate(el.dataset.nav);
   });
 
   render();
