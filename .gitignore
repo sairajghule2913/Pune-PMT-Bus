@@ -1,3 +1,21 @@
+# OS & editor files
 .DS_Store
 Thumbs.db
 *.log
+
+# Environment variables & secrets (never commit these)
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.pfx
+secrets.*
+config.local.*
+credentials*.json
+service-account*.json
+
+# Local tooling / build caches
+.netlify/
+node_modules/
